@@ -6,26 +6,28 @@ export function isJobOpen(job: Job, today = new Date().toISOString().slice(0, 10
   return job.isActive !== false && job.deadline >= today;
 }
 
-export function jobApplicationGmailUrl(application: Pick<JobApplication, 'id' | 'jobTitle' | 'applicantName' | 'email' | 'phone'>) {
-  const draft = new URL('https://mail.google.com/mail/');
-  const body = [
-    'Hello Creative All Stars Academy,',
-    '',
-    `I am applying for the ${application.jobTitle} vacancy.`,
-    '',
-    `Name: ${application.applicantName}`,
-    `Email: ${application.email}`,
-    `Phone: ${application.phone}`,
-    `Application reference: ${application.id}`,
-    '',
-    'I submitted my PDF CV through the school website with this application.',
-  ].join('\n');
-  draft.search = new URLSearchParams({
-    view: 'cm',
-    fs: '1',
-    to: careersEmail,
-    su: `Job application: ${application.jobTitle}`,
-    body,
-  }).toString();
-  return draft.href;
+export function jobApplicationEmail(
+  application: Pick<JobApplication, 'id' | 'jobTitle' | 'applicantName' | 'email' | 'phone' | 'dateApplied'>,
+  filename: string,
+  pdfBase64: string,
+) {
+  return {
+    from: 'Creative All Stars Academy Careers <applications@careers.creativeallstarsacademy.sc.ke>',
+    to: [careersEmail],
+    subject: `Job application: ${application.jobTitle.replace(/[\r\n]+/g, ' ')}`,
+    text: [
+      `Vacancy: ${application.jobTitle}`,
+      `Applicant: ${application.applicantName}`,
+      `Email: ${application.email}`,
+      `Phone: ${application.phone}`,
+      `Date applied: ${application.dateApplied}`,
+      `Application reference: ${application.id}`,
+      '',
+      'The PDF CV is attached. The application is also available in the school dashboard.',
+    ].join('\n'),
+    attachments: [{
+      filename: filename.endsWith('.pdf') ? filename : `${filename}.pdf`,
+      content: pdfBase64,
+    }],
+  };
 }

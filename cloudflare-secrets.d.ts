@@ -4,4 +4,5 @@ interface CloudflareEnv {
   CLOUDFLARE_ANALYTICS_TOKEN: string;
   OPENAI_API_KEY: string;
   AI_RATE_LIMIT_SECRET: string;
+  RESEND_API_KEY?: string;
 }

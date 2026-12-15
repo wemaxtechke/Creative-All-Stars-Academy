@@ -1,6 +1,8 @@
+import { Buffer } from "node:buffer";
 import { NextResponse } from "next/server";
 import { getCloudflareEnv } from "@/lib/cloudflare";
 import { createLead, type LeadDocumentInput, type LeadType } from "@/lib/db/leads";
+import { jobApplicationEmail } from "@/lib/jobs";
 import { exactArrayBuffer, readBoundedBody, parseJsonBytes } from "@/lib/security/request-body";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 import { verifyTurnstile } from "@/lib/security/turnstile";
@@ -152,11 +154,39 @@ export async function POST(request: Request, { params }: { params: Promise<{ typ
   };
   const env = getCloudflareEnv();
   await env.MEDIA.put(key, buffer, { httpMetadata: { contentType: "application/pdf", cacheControl: "private, no-store" } });
-  try {
-    const record = await createLead(leadType, payload, request, { id: leadId, document });
-    return NextResponse.json({ ok: true, record }, { status: 201 });
-  } catch (error) {
+  const record = await createLead(leadType, payload, request, { id: leadId, document }).catch(async (error) => {
     await env.MEDIA.delete(key);
     throw error;
+  });
+
+  if (env.RESEND_API_KEY) {
+    const logContext = { event: "job-application-email-failed", applicationId: leadId };
+    try {
+      const email = jobApplicationEmail({
+        id: leadId,
+        jobTitle: payload.jobTitle,
+        applicantName: payload.applicantName,
+        email: payload.email,
+        phone: payload.phone,
+        dateApplied: record.dateApplied,
+      }, safeName, Buffer.from(buffer).toString("base64"));
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+          "Idempotency-Key": `job-application/${leadId}`,
+        },
+        body: JSON.stringify(email),
+        redirect: "error",
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!response.ok) console.error(JSON.stringify({ ...logContext, status: response.status }));
+    } catch (error) {
+      const errorType = error instanceof Error ? error.name : "UnknownError";
+      console.error(JSON.stringify({ ...logContext, errorType }));
+    }
   }
+
+  return NextResponse.json({ ok: true, record }, { status: 201 });
 }

@@ -51,6 +51,7 @@ Copy `.dev.vars.example` for local work. Never commit `.dev.vars` or production 
 - `TURNSTILE_SECRET`: Turnstile secret, set with `wrangler secret put`
 - `OPENAI_API_KEY`: OpenAI API key stored as a Worker secret
 - `AI_RATE_LIMIT_SECRET`: independent random secret used to anonymize hourly AI usage buckets
+- `RESEND_API_KEY`: Worker secret with sending access for the careers email domain
 - `OPENAI_MODEL`: Responses API model ID (defaults to the configured `gpt-5.6-luna` value)
 - `AI_CHAT_HOURLY_LIMIT`: per-visitor hourly chat limit (defaults to `20`)
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`: public Turnstile widget key
@@ -89,6 +90,16 @@ npm run knowledge:build
 Published D1 blog posts are retrieved at request time and do not require a snapshot rebuild. Chat transcripts are not stored. Admission contact details are collected only through the separate consent form and saved into the existing protected admissions inbox.
 
 For staging, add `--env staging` to Wrangler commands and supply the staging public URL and Turnstile key during the build.
+
+### Careers email with Resend
+
+Verify `careers.creativeallstarsacademy.sc.ke` in Resend using the DNS records Resend gives you. Create a sending-access API key scoped to that domain and set it in the production Worker. [Resend domain setup](https://resend.com/docs/dashboard/domains/introduction)
+
+```powershell
+npx wrangler secret put RESEND_API_KEY
+```
+
+After the form saves the application in the dashboard, the Worker sends the details and attached PDF CV from `applications@careers.creativeallstarsacademy.sc.ke` to `creativeallstarsacademy@gmail.com`. Leave `RESEND_API_KEY` blank in environments where email delivery should be disabled.
 
 ## Quality checks
 
