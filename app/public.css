@@ -132,11 +132,11 @@ body:has(:focus-visible) .site-splash ~ .site-shell > :is(.site-main, .public-fo
 .testimonial-portrait { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; object-fit: cover; }
 .testimonial-person .testimonial-rating { margin-top: 5px; color: #e2c89f; font-size: .65rem; }
 .event-popup-backdrop { position: fixed; z-index: 1100; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: #0e222cbf; }
-.event-popup-panel { position: relative; width: 100%; max-width: 540px; max-height: calc(100dvh - 48px); overflow-y: auto; border: 1px solid #ffffff3d; border-radius: 5px; background: var(--paper); box-shadow: 0 30px 100px #0e222c60; }
-.event-popup-close { position: absolute; top: 12px; right: 12px; z-index: 2; min-height: 40px; border: 1px solid var(--line); border-radius: 3px; padding: 8px 14px; background: var(--paper); color: var(--ink); font-size: .75rem; }
-.event-popup-image { position: relative; height: 220px; }
+.event-popup-panel { width: 100%; max-width: 540px; max-height: calc(100dvh - 48px); overflow-y: auto; border: 1px solid #ffffff3d; border-radius: 5px; background: var(--paper); box-shadow: 0 30px 100px #0e222c60; }
+.event-popup-close { display: block; min-height: 40px; margin: 12px 12px 12px auto; border: 1px solid var(--line); border-radius: 3px; padding: 8px 14px; background: var(--paper); color: var(--ink); font-size: .75rem; }
+.event-popup-image { display: block; width: auto; height: auto; max-width: 100%; max-height: min(65dvh, calc(100dvh - 116px)); margin-inline: auto; }
 .event-popup-content { padding: 36px; }
-.event-popup-panel:not(:has(.event-popup-image)) .event-popup-content { padding-top: 70px; }
+.event-popup-close + .event-popup-content { padding-top: 6px; }
 .event-popup-content h2 { margin-top: 16px; color: var(--ink); font-family: Georgia,serif; font-size: 2rem; line-height: 1.2; overflow-wrap: anywhere; }
 .event-popup-content > p:not(.eyebrow) { margin-top: 20px; color: var(--muted); font-size: .86rem; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
 .event-popup-content dl { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 25px; border-top: 1px solid var(--line); padding-top: 20px; }
@@ -432,7 +432,6 @@ body:has(:focus-visible) .site-splash ~ .site-shell > :is(.site-main, .public-fo
   .school-logo-text { width: 39px; height: 39px; font-size: .6rem; }
   .event-popup-backdrop { padding: 16px; }
   .event-popup-panel { max-height: calc(100dvh - 32px); }
-  .event-popup-image { height: 185px; }
   .event-popup-content { padding: 26px; }
   .event-popup-content h2 { font-size: 1.7rem; }
   .about-values, .approach-intro, .activity-groups > section, .blog-grid, .vacancy-layout { grid-template-columns: 1fr; gap: 28px; }

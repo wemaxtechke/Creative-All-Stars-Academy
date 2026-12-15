@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useApp } from '@/lib/AppContext';
 import { getUpcomingEvents } from '@/lib/events';
@@ -65,7 +64,10 @@ export function EventPopup() {
   return <div className="event-popup-backdrop" role="presentation" onMouseDown={click => { if (click.target === click.currentTarget) dismiss(); }}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="event-popup-title" aria-describedby="event-popup-description" className="event-popup-panel">
       <button type="button" onClick={dismiss} aria-label="Close event announcement" className="event-popup-close">Close</button>
-      {event.image && <div className="event-popup-image"><Image src={event.image} alt={event.title} fill sizes="(min-width: 640px) 540px, 100vw" className="object-cover" /></div>}
+      {event.image && (
+        // eslint-disable-next-line @next/next/no-img-element -- Event uploads have no stored dimensions.
+        <img src={event.image} alt={event.title} className="event-popup-image" />
+      )}
       <div className="event-popup-content"><p className="eyebrow">From our school calendar</p><h2 id="event-popup-title">{event.title}</h2><p id="event-popup-description">{event.description}</p>
         <dl><div><dt>Date</dt><dd>{formatSchoolDate(event.date)}</dd></div><div><dt>Time</dt><dd>{event.time}</dd></div><div><dt>Location</dt><dd>{event.location}</dd></div></dl>
         <div className="button-row"><Link href={`/events/${event.id}`} onClick={dismiss} className="button button-primary">View event details</Link><button type="button" onClick={dismiss} className="text-link">Maybe later</button></div>
