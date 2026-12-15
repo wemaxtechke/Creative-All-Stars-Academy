@@ -7,6 +7,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ChatWidget } from '@/components/ChatWidget';
 import { SiteSplash } from '@/components/SiteSplash';
+import { PublicScrollReveal } from '@/components/PublicScrollReveal';
 import { getPublicContent } from '@/lib/db/content';
 import { defaultPublicContent } from '@/lib/site-content';
 import { officialPhone, schoolPhone } from '@/lib/public-content';
@@ -60,6 +61,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <AppProvider initialContent={initialContent}>
         <SiteSplash schoolName={initialContent.settings.schoolName} />
         <div className="site-shell flex min-h-screen min-w-0 flex-col"><Navbar/><main id="main-content" tabIndex={-1} className="site-main min-w-0 flex-grow">{children}</main><Footer/><ChatWidget/></div>
+        <PublicScrollReveal />
       </AppProvider>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...schoolSchema, name: initialContent.settings.schoolName, email: initialContent.settings.email, telephone: schoolPhone(initialContent.settings.phone).href, slogan: initialContent.settings.tagline, address: { ...schoolSchema.address, streetAddress: initialContent.settings.address } }).replaceAll('<', '\\u003c') }} />
     </body>

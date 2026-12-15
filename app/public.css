@@ -42,7 +42,7 @@ body { background: var(--paper); }
 }
 .site-splash ~ .site-shell > :is(.site-main, .public-footer) { animation: site-arrive .8s .45s ease-out backwards; }
 body:has(:focus-visible) .site-splash { visibility: hidden !important; }
-body:has(:focus-visible) .site-splash ~ .site-shell > :is(.site-main, .public-footer) { opacity: 1 !important; transform: none !important; }
+body:has(:focus-visible) .site-splash ~ .site-shell > :is(.site-main, .public-footer) { opacity: 1 !important; }
 @keyframes site-splash-curtain {
   0%, 45% { opacity: 1; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }
@@ -52,12 +52,31 @@ body:has(:focus-visible) .site-splash ~ .site-shell > :is(.site-main, .public-fo
   to { opacity: 1; transform: none; }
 }
 @keyframes site-arrive {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-splash { display: none; }
   .site-splash ~ .site-shell > :is(.site-main, .public-footer) { animation: none; }
+}
+
+@keyframes public-content-enter {
+  from { opacity: .35; translate: 0 14px; }
+  to { opacity: 1; translate: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.page-intro, .cms-hero-copy) > :where(:not(.sr-only)) {
+    animation: public-content-enter 560ms cubic-bezier(.22, .61, .36, 1) backwards;
+  }
+  :is(.page-intro, .cms-hero-copy) > h1 { animation-delay: 60ms; }
+  :is(.page-intro, .cms-hero-copy) > :is(.intro-copy, .cms-hero-description) { animation-delay: 120ms; }
+  .cms-hero-copy > :is(.button-row, .button) { animation-delay: 180ms; }
+  [data-scroll-revealed] { animation: public-content-enter 480ms cubic-bezier(.22, .61, .36, 1); }
+  :is(.page-intro, .cms-hero-copy):focus-within > *,
+  [data-scroll-revealed]:is(:target, :focus-within, :has(:target)) {
+    opacity: 1 !important;
+    translate: none !important;
+  }
 }
 
 .editorial-title { color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.4rem, 4.7vw, 4.9rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.08; text-wrap: balance; }

@@ -172,9 +172,8 @@ export function validateContentInput(collection: ContentCollection, input: Recor
   if (missing) return `The ${missing} field is required.`;
   if (input.id !== undefined && !/^[A-Za-z0-9_-]{1,100}$/.test(String(input.id))) return "Invalid content identifier.";
   if (collection === "jobs") {
-    if (!Array.isArray(input.responsibilities) || input.responsibilities.length === 0 ||
-        !Array.isArray(input.requirements) || input.requirements.length === 0) {
-      return "Add at least one responsibility and one requirement.";
+    if (!Array.isArray(input.responsibilities) || !Array.isArray(input.requirements)) {
+      return "Responsibilities and requirements must be lists.";
     }
     if (!['Full-time', 'Part-time', 'Contract'].includes(String(input.type))) return "Choose a valid contract type.";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(input.deadline))) return "Choose a valid application deadline.";

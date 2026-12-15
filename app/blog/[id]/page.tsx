@@ -92,10 +92,10 @@ export default function BlogDetails() {
     <div className="container-shell"><article className="story-article">
       <PageIntro eyebrow={post.category} title={post.title}>{post.summary && <p>{post.summary}</p>}</PageIntro>
       <div className="story-meta"><Link href={`/blog?author=${encodeURIComponent(post.author)}`}>By {post.author}{post.authorRole ? ` · ${post.authorRole}` : ''}</Link><time dateTime={post.date}>{formatSchoolDate(post.date)}</time><span>{post.readTime}</span></div>
-      {post.featuredImage && <div className="story-cover"><Image src={post.featuredImage} alt={post.title} fill priority sizes="(min-width: 1024px) 850px, 100vw" className="object-cover" /></div>}
-      <div className="story-body" dangerouslySetInnerHTML={{ __html: post.content }} />
+      {post.featuredImage && <div data-scroll-reveal="" className="story-cover"><Image src={post.featuredImage} alt={post.title} fill priority sizes="(min-width: 1024px) 850px, 100vw" className="object-cover" /></div>}
+      <div data-scroll-reveal="" className="story-body" dangerouslySetInnerHTML={{ __html: post.content }} />
       <div className="story-share"><span>Share this story</span><button type="button" onClick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button><a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`} target="_blank" rel="noopener noreferrer">Facebook</a><a href={`https://twitter.com/intent/tweet?url=${encodedShareUrl}&text=${encodedShareText}`} target="_blank" rel="noopener noreferrer">Share on X</a><span role="status">{copyError}</span></div>
-      <section className="story-comments" aria-labelledby="comments-title"><h2 id="comments-title">Comments ({comments.length})</h2>
+      <section className="story-comments" aria-labelledby="comments-title"><h2 data-scroll-reveal="" id="comments-title">Comments ({comments.length})</h2>
         {commentsLoadedFor !== id ? <p className="form-note">Loading comments…</p> : comments.length === 0 ? <p className="form-note mb-6">Be the first to share a thought.</p> : <div className="comment-list">{comments.map(comment => <article key={comment.id}><h3>{comment.name}</h3><time dateTime={comment.createdAt}>{formatSchoolDate(comment.createdAt)}</time><p>{comment.message}</p></article>)}</div>}
         <form method="post" onSubmit={handleCommentSubmit} aria-busy={submitting}><h3>Add a comment</h3>{commentError && <p role="alert" className="form-error">{commentError}</p>}
           <input name="company" value={company} onChange={event => setCompany(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-10000px] h-px w-px opacity-0" />
@@ -105,7 +105,7 @@ export default function BlogDetails() {
           <TurnstileWidget onToken={setTurnstileToken} /><button type="submit" className="button button-primary" disabled={!hydrated || submitting || (process.env.NODE_ENV === 'production' && !turnstileToken)}>{submitting ? 'Sending your comment…' : 'Post comment'}</button>
         </form>
       </section>
-      {relatedPosts.length > 0 && <section className="mt-14"><h2 className="section-title mb-7">More from our school.</h2><div className="blog-grid">{relatedPosts.map(related => <BlogCard key={related.id} post={related} />)}</div></section>}
+      {relatedPosts.length > 0 && <section className="mt-14"><h2 data-scroll-reveal="" className="section-title mb-7">More from our school.</h2><div className="blog-grid">{relatedPosts.map(related => <BlogCard key={related.id} post={related} />)}</div></section>}
     </article></div>
   </div>;
 }

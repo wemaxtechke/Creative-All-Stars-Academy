@@ -23,7 +23,7 @@ function BlogContent() {
     {author && <p className="mb-6 text-sm">Stories by {author}. <Link href="/blog" className="text-link">Show all authors</Link></p>}
     {blogPosts.length > 1 && <div className="blog-filters"><div className="form-field"><label htmlFor="story-search">Search stories</label><input id="story-search" type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} /></div>{categories.length > 2 && <div className="form-field"><label htmlFor="story-category">Category</label><select id="story-category" value={category} onChange={event => { setCategory(event.target.value); setPage(1); }}>{categories.map(name => <option key={name}>{name}</option>)}</select></div>}</div>}
     <div className="blog-grid">{filtered.slice((current - 1) * 6, current * 6).map(post => <BlogCard key={post.id} post={post} />)}</div>
-    {filtered.length === 0 && <p className="empty-state">{blogPosts.length ? 'No stories match this search. Try another phrase or category.' : 'School stories will appear here as they are published.'}</p>}
+    {filtered.length === 0 && <p data-scroll-reveal="" className="empty-state">{blogPosts.length ? 'No stories match this search. Try another phrase or category.' : 'School stories will appear here as they are published.'}</p>}
     {pages > 1 && <nav className="pagination" aria-label="Story pages"><button type="button" disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button><span aria-live="polite">Page {current} of {pages}</span><button type="button" disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button></nav>}
   </section></div>;
 }

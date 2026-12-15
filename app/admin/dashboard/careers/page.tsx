@@ -69,11 +69,8 @@ export default function AdminCareers() {
 
   async function saveJob(event: React.FormEvent) {
     event.preventDefault();
-    const responsibilityList = toList(responsibilities);
-    const requirementList = toList(requirements);
-    if (!title.trim() || !description.trim() || !department.trim() || !location.trim() || !deadline ||
-        responsibilityList.length === 0 || requirementList.length === 0) {
-      setError('Complete every vacancy field and add at least one responsibility and requirement.');
+    if (!title.trim() || !description.trim() || !department.trim() || !location.trim() || !deadline) {
+      setError('Complete all required vacancy fields.');
       return;
     }
 
@@ -87,8 +84,8 @@ export default function AdminCareers() {
       type,
       location: location.trim(),
       deadline,
-      responsibilities: responsibilityList,
-      requirements: requirementList,
+      responsibilities: toList(responsibilities),
+      requirements: toList(requirements),
       isActive,
     };
     try {
@@ -174,11 +171,11 @@ export default function AdminCareers() {
             <label className="space-y-1">Application deadline *
               <input type="date" value={deadline} onChange={(event) => setDeadline(event.target.value)} className="mt-1 w-full p-3 rounded-xl border border-gray-200 text-sm font-medium" required />
             </label>
-            <label className="space-y-1 lg:col-span-3">Responsibilities * <span className="font-normal text-gray-400">(one per line)</span>
-              <textarea value={responsibilities} onChange={(event) => setResponsibilities(event.target.value)} rows={6} className="mt-1 w-full p-3 rounded-xl border border-gray-200 text-sm font-medium" required />
+            <label className="space-y-1 lg:col-span-3">Responsibilities <span className="font-normal text-gray-400">(optional, one per line)</span>
+              <textarea value={responsibilities} onChange={(event) => setResponsibilities(event.target.value)} rows={6} className="mt-1 w-full p-3 rounded-xl border border-gray-200 text-sm font-medium" />
             </label>
-            <label className="space-y-1 lg:col-span-3">Requirements * <span className="font-normal text-gray-400">(one per line)</span>
-              <textarea value={requirements} onChange={(event) => setRequirements(event.target.value)} rows={6} className="mt-1 w-full p-3 rounded-xl border border-gray-200 text-sm font-medium" required />
+            <label className="space-y-1 lg:col-span-3">Requirements <span className="font-normal text-gray-400">(optional, one per line)</span>
+              <textarea value={requirements} onChange={(event) => setRequirements(event.target.value)} rows={6} className="mt-1 w-full p-3 rounded-xl border border-gray-200 text-sm font-medium" />
             </label>
           </div>
           <button disabled={saving} className="px-5 py-3 bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white font-extrabold text-sm rounded-xl flex items-center gap-2">
