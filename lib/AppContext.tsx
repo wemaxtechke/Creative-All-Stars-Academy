@@ -65,7 +65,7 @@ interface AppContextType {
   addJob: (value: Omit<Job, 'id'>) => Promise<void>;
   updateJob: (id: string, value: Partial<Job>) => Promise<void>;
   deleteJob: (id: string) => Promise<void>;
-  addJobApplication: (value: Omit<JobApplication, 'id' | 'status' | 'dateApplied' | 'resumeUrl'> & { turnstileToken?: string; resumeFile: File }) => Promise<void>;
+  addJobApplication: (value: Omit<JobApplication, 'id' | 'status' | 'dateApplied' | 'resumeUrl'> & { turnstileToken?: string; resumeFile: File }) => Promise<JobApplication>;
   updateJobApplicationStatus: (id: string, status: JobApplication['status']) => Promise<void>;
   addTestimonial: (value: Omit<Testimonial, 'id'>) => Promise<void>;
   deleteTestimonial: (id: string) => Promise<void>;
@@ -230,6 +230,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; initialContent?:
       method: 'POST', body: form,
     });
     setJobApplications((current) => [record, ...current]);
+    return record;
   };
   const addAdmissionApplication = async (value: Omit<AdmissionApplication, 'id' | 'status' | 'dateSubmitted'> & { turnstileToken?: string; acceptedPrivacy?: boolean }) => {
     const { record } = await jsonRequest<{ record: AdmissionApplication }>('/api/forms/admissions', {
