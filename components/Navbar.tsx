@@ -9,7 +9,7 @@ import { useApp } from '@/lib/AppContext';
 const links = [
   { name: 'Our school', href: '/about' }, { name: 'Learning', href: '/classes' },
   { name: 'Admissions', href: '/admissions' }, { name: 'For parents', href: '/parents-corner' },
-  { name: 'Contact', href: '/contact' },
+  { name: 'Careers', href: '/careers' }, { name: 'Contact', href: '/contact' },
 ];
 
 export function Navbar() {
