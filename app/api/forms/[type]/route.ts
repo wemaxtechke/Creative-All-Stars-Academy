@@ -178,7 +178,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ typ
           "Idempotency-Key": `job-application/${leadId}`,
         },
         body: JSON.stringify(email),
-        redirect: "error",
+        // Workers support manual redirects. Keep the CV and key on the original endpoint.
+        redirect: "manual",
         signal: AbortSignal.timeout(10_000),
       });
       if (!response.ok) console.error(JSON.stringify({ ...logContext, status: response.status }));
